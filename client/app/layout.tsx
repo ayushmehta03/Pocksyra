@@ -2,9 +2,11 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/components/auth-provider";
+import { LaunchGate } from "@/components/launch-screen";
 import { MotionProvider } from "@/components/motion";
 import { PwaProvider } from "@/components/pwa/pwa-provider";
 import { ThemeProvider } from "@/components/theme-provider";
+import { SPLASH_SCREENS, splashFile, splashMedia } from "@/lib/splash";
 import { NO_FLASH_SCRIPT, THEME_COLORS } from "@/lib/theme";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
@@ -16,7 +18,13 @@ export const metadata: Metadata = {
   applicationName: "Pocksyra",
   // iOS "Add to Home Screen" behaviour. "default" makes iOS draw a solid status bar that follows the
   // phone's light or dark setting, so the clock is readable in both modes (black-translucent is not).
-  appleWebApp: { capable: true, title: "Pocksyra", statusBarStyle: "default" },
+  appleWebApp: {
+    capable: true,
+    title: "Pocksyra",
+    statusBarStyle: "default",
+    // The logo shown while the app opens on iPhone and iPad (read when the app is added to the Home Screen).
+    startupImage: SPLASH_SCREENS.map((s) => ({ url: splashFile(s), media: splashMedia(s) })),
+  },
   formatDetection: { telephone: false },
 };
 
@@ -41,7 +49,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ThemeProvider>
           <MotionProvider>
             <PwaProvider>
-              <AuthProvider>{children}</AuthProvider>
+              <AuthProvider>
+                <LaunchGate />
+                {children}
+              </AuthProvider>
             </PwaProvider>
           </MotionProvider>
         </ThemeProvider>

@@ -117,6 +117,16 @@ body {
   letter-spacing: -0.01em;
 }
 
+/* The launch screen exists only when the page runs as an installed app. */
+.launch {
+  display: none;
+}
+@media (display-mode: standalone) {
+  .launch {
+    display: flex;
+  }
+}
+
 /* No 300ms tap delay or double-tap zoom on controls. */
 a, button, input, select, textarea, label, summary, [role="button"], [role="tab"], [role="switch"] {
   touch-action: manipulation;
